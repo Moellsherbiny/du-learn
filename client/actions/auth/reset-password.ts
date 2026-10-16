@@ -19,8 +19,8 @@ export async function resetPasswordAction(
 
   try {
     await confirmPasswordReset({
-      uid,
-      token,
+      
+      reset_token:token,
       new_password1: newPassword1,
       new_password2: newPassword2,
     });

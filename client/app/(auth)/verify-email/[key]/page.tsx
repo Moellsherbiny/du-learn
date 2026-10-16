@@ -25,8 +25,7 @@ export default async function VerifyEmailPage({
 
       <div className="relative z-10 w-full max-w-md">
         <VerifyEmailForm
-          verificationKey={key}
-        />
+          key={key} email={""}        />
       </div>
     </main>
   );

@@ -9,6 +9,8 @@ export type VerifyEmailActionState = {
 };
 
 export async function verifyEmailAction(
+  email: string,
+  otp: string,
   key: string,
 ): Promise<VerifyEmailActionState> {
   const verificationKey = key.trim();
@@ -21,7 +23,7 @@ export async function verifyEmailAction(
   }
 
   try {
-    const result = await verifyEmail(verificationKey);
+    const result = await verifyEmail(email, otp);
 
     return {
       success: true,
