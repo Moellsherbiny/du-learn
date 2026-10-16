@@ -9,9 +9,8 @@ NONCE_SIZE = 12
 
 
 def generate_aes_key() -> bytes:
-    """
-    Generate a 256-bit AES key.
-    """
+    
+    #Generate a 256-bit AES key.
     return AESGCM.generate_key(bit_length=256)
 
 
@@ -19,10 +18,8 @@ def encrypt_aes(
     data: bytes,
     key: bytes,
 ) -> dict[str, str]:
-    """
-    Encrypt data using AES-256-GCM.
-    """
-
+    
+    # Encrypt data using AES-256-GCM.
     if len(key) != KEY_SIZE:
         raise ValueError("AES-256 key must be exactly 32 bytes.")
 
@@ -47,10 +44,8 @@ def decrypt_aes(
     nonce: str,
     key: bytes,
 ) -> bytes:
-    """
-    Decrypt AES-256-GCM encrypted data.
-    """
-
+    
+    # Decrypt AES-256-GCM encrypted data.
     if len(key) != KEY_SIZE:
         raise ValueError("AES-256 key must be exactly 32 bytes.")
 

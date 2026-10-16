@@ -13,9 +13,9 @@ def verify_sha256(
     data: bytes,
     expected_hash: str,
 ) -> bool:
-    """
-    Verify data integrity using SHA-256.
-    """
+    
+    #Verify data integrity using SHA-256.
+    
 
     actual_hash = sha256(data)
 

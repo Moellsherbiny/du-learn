@@ -1,4 +1,3 @@
-import base64
 import json
 
 from apps.security.encryption.aes import (
