@@ -16,6 +16,7 @@ import { LessonBody } from "./lesson-body";
 
 type Props = {
   lesson: LearnLesson;
+  courseSlug: string;
   previousLesson: LearnLesson | null;
   nextLesson: LearnLesson | null;
   onSelectLesson: (lesson: LearnLesson) => void;
@@ -23,12 +24,14 @@ type Props = {
 
 export function LessonContent({
   lesson,
+  courseSlug,
   previousLesson,
   nextLesson,
   onSelectLesson,
 }: Props) {
   const hasAssessment = lesson.assessment !== null;
   const assessmentPassed = lesson.assessment?.passed === true;
+  const returnTo = `/learn/courses/${courseSlug}?lesson=${lesson.id}`;
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-6 sm:px-6 lg:px-10 lg:py-10">
@@ -73,7 +76,7 @@ export function LessonContent({
       <div className="mt-8 flex justify-end border-t pt-6">
         {hasAssessment && !assessmentPassed ? (
           <Link
-            href={`/learn/assessments/${lesson.assessment?.id}`}
+            href={`/learn/assessments/${lesson.assessment?.id}?returnTo=${encodeURIComponent(returnTo)}`}
             className="
           inline-flex items-center gap-2
           rounded-lg

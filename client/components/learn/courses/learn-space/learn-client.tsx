@@ -260,6 +260,7 @@ export function LearnClient({ data }: Props) {
     {currentLesson ? (
       <LessonContent
         lesson={currentLesson}
+        courseSlug={data.course.slug}
         previousLesson={previousLesson}
         nextLesson={nextLesson}
         onSelectLesson={selectLesson}

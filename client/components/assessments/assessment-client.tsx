@@ -18,16 +18,29 @@ import { AssessmentResult } from "./assessment-result";
 
 type Props = {
   assessment: Assessment;
+  returnTo?: string;
 };
 
 export default function AssessmentClient({
   assessment,
+  returnTo,
 }: Props) {
   const router = useRouter();
 
   const quiz = useAssessment({
     assessment,
   });
+
+  function returnToCourse() {
+    if (returnTo) {
+      // A document navigation avoids restoring an outdated course route from
+      // the client router cache after the assessment attempt is submitted.
+      window.location.assign(returnTo);
+      return;
+    }
+
+    router.push("/learn/assessments");
+  }
 
   if (quiz.isStarting) {
     return (
@@ -79,7 +92,7 @@ export default function AssessmentClient({
         assessment={assessment}
         result={quiz.result}
         onRetry={quiz.retry}
-        onBack={() => router.back()}
+        onBack={returnToCourse}
         onAllAssessments={() =>
           router.push("/learn/assessments")
         }

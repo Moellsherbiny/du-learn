@@ -8,12 +8,20 @@ type Props = {
   params: Promise<{
     assessmentId: string;
   }>;
+  searchParams: Promise<{
+    returnTo?: string;
+  }>;
 };
 
 export default async function AssessmentPage({
   params,
+  searchParams,
 }: Props) {
   const { assessmentId } = await params;
+  const { returnTo } = await searchParams;
+  const courseReturnTo = returnTo?.startsWith("/learn/courses/")
+    ? returnTo
+    : undefined;
 
   const result = await getAssessmentAction(assessmentId);
 
@@ -32,6 +40,7 @@ export default async function AssessmentPage({
   return (
     <AssessmentClient
       assessment={result.data}
+      returnTo={courseReturnTo}
     />
   );
 }
