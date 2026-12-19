@@ -54,9 +54,16 @@ export function LearnClient({ data }: Props) {
       }
     }
 
-    // 2. Current lesson from backend
-    if (data.current_lesson && !data.current_lesson.is_locked) {
-      return data.current_lesson;
+    // 2. Current lesson from backend. The API returns its id, so always use
+    // the complete lesson object from the section list.
+    if (data.current_lesson) {
+      const lesson = allLessons.find(
+        (item) => String(item.id) === String(data.current_lesson?.id),
+      );
+
+      if (lesson && !lesson.is_locked) {
+        return lesson;
+      }
     }
 
     // 3. First unlocked lesson

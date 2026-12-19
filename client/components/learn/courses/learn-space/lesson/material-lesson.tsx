@@ -2,6 +2,7 @@
 import { FileText } from "lucide-react";
 
 import type { LearnLesson } from "@/actions/courses/get-course-learn";
+import { getMediaUrl } from "@/lib/get-media-url";
 import { EmptyContent } from "./empty-content";
 
 type Props = {
@@ -9,7 +10,7 @@ type Props = {
 };
 
 export function MaterialLesson({ lesson }: Props) {
-  const materialUrl = lesson.content?.material_file;
+  const materialUrl = getMediaUrl(lesson.content?.material_file);
 
   if (!materialUrl) {
     return <EmptyContent />;

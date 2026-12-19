@@ -16,7 +16,7 @@ export function TextLesson({ lesson }: Props) {
   return (
     <article
       dir="rtl"
-      className="prose prose-neutral dark:prose-invert max-w-none leading-8"
+      className="prose prose-neutral dark:prose-invert max-w-none whitespace-pre-wrap leading-8"
     >
       {text}
     </article>

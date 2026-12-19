@@ -22,7 +22,11 @@ from drf_spectacular.views import (
     SpectacularAPIView,
     SpectacularSwaggerView,
 )
+from .views import admin_access, home
+
 urlpatterns = [
+    path("", home, name="home"),
+    path("admin/access/", admin_access, name="admin-access"),
     path('admin/', admin.site.urls),
     path(
         "api/auth/",

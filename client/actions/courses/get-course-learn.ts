@@ -63,7 +63,11 @@ export type CourseLearnData = {
 
   sections: LearnSection[];
 
-  current_lesson: LearnLesson | null;
+  // The API returns a small pointer here; the complete lesson is in sections.
+  current_lesson: {
+    id: number | string;
+    title: string;
+  } | null;
 };
 
 type State =

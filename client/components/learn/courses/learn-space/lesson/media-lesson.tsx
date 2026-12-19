@@ -1,5 +1,6 @@
 
 import type { LearnLesson } from "@/actions/courses/get-course-learn";
+import { getMediaUrl } from "@/lib/get-media-url";
 import { EmptyContent } from "./empty-content";
 
 type Props = {
@@ -7,7 +8,7 @@ type Props = {
 };
 
 export function MediaLesson({ lesson }: Props) {
-  const mediaUrl = lesson.content?.media_file;
+  const mediaUrl = getMediaUrl(lesson.content?.media_file);
 
   if (!mediaUrl) {
     return <EmptyContent />;

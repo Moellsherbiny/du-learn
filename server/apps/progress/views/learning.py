@@ -133,7 +133,9 @@ class LearningViewSet(viewsets.GenericViewSet):
                         "id": lesson.id,
                         "title": lesson.title,
                         "description": lesson.description,
-                        "type": lesson.type,
+                        # The frontend uses content_type to choose the correct
+                        # lesson renderer (video, text, media, or material).
+                        "content_type": lesson.type,
                         "order": lesson.order,
                         "duration_seconds": lesson.duration_seconds,
                         "is_completed": is_completed,
